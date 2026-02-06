@@ -1,0 +1,291 @@
+.tensor-display {
+  padding: 20px;
+  background: #1a1a2e;
+  border-radius: 12px;
+  color: #eee;
+}
+
+.tensor-controls {
+  margin-bottom: 20px;
+}
+
+.tensor-controls h3 {
+  margin-bottom: 15px;
+  color: #00d9ff;
+}
+
+.dimension-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.dimension-buttons button {
+  padding: 8px 16px;
+  background: #2d2d44;
+  border: 1px solid #00d9ff;
+  color: #00d9ff;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dimension-buttons button:hover {
+  background: #3d3d5c;
+}
+
+.dimension-buttons button.active {
+  background: #00d9ff;
+  color: #1a1a2e;
+}
+
+.shape-input {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.shape-input label {
+  color: #aaa;
+}
+
+.shape-input input {
+  padding: 10px 15px;
+  background: #2d2d44;
+  border: 1px solid #444;
+  color: #fff;
+  border-radius: 6px;
+  width: 200px;
+}
+
+.shape-input button {
+  padding: 10px 20px;
+  background: #00d9ff;
+  border: none;
+  color: #1a1a2e;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.shape-input button:hover {
+  background: #00b8d9;
+}
+
+.tensor-visualization {
+  background: #0f0f1a;
+  border-radius: 8px;
+  padding: 30px;
+  min-height: 300px;
+  display: flex;
+  justify-content: center;
+  overflow: auto;
+}
+
+.placeholder {
+  text-align: center;
+  color: #666;
+}
+
+.error-message {
+  color: #ff6b6b;
+  font-size: 1.2em;
+}
+
+.shape-label {
+  margin-top: 15px;
+  font-family: monospace;
+  color: #00d9ff;
+  font-size: 1.1em;
+}
+
+.tensor-1d {
+  text-align: center;
+}
+
+.tensor-container {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.tensor-element {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.element-value {
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
+.element-index {
+  font-size: 0.7em;
+  color: rgba(255,255,255,0.7);
+}
+
+.tensor-2d {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  position: relative;
+}
+
+.matrix-label {
+  position: absolute;
+  top: -20px;
+  left: 0;
+  font-size: 0.8em;
+  color: #888;
+}
+
+.matrix-bracket {
+  font-size: 50px;
+  font-weight: 300;
+  color: #00d9ff;
+  line-height: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 100%;
+  padding: 0 2px;
+}
+
+.matrix-bracket.left {
+  border-left: 3px solid #00d9ff;
+  border-top: none;
+  border-bottom: none;
+  border-right: none;
+  margin-right: 2px;
+}
+
+.matrix-bracket.right {
+  border-right: 3px solid #00d9ff;
+  border-top: none;
+  border-bottom: none;
+  border-left: none;
+  margin-left: 2px;
+}
+
+.matrix-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.matrix-row {
+  display: flex;
+  gap: 4px;
+}
+
+.matrix-cell {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cell-value {
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+.tensor-3d {
+  text-align: center;
+}
+
+.tensor-3d-title {
+  color: #4facfe;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.tensor-3d-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+}
+
+.tensor-3d-batch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.batch-label {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  padding: 5px 15px;
+  border-radius: 15px;
+  font-size: 0.85em;
+  font-weight: bold;
+  color: #1a1a2e;
+  margin-bottom: 8px;
+}
+
+.tensor-4d {
+  text-align: center;
+}
+
+.tensor-4d-title {
+  color: #fa709a;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.tensor-4d-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+}
+
+.tensor-4d-outer-batch {
+  background: rgba(250, 112, 154, 0.1);
+  border: 2px solid rgba(250, 112, 154, 0.3);
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.outer-batch-label {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  color: #1a1a2e;
+  margin-bottom: 15px;
+  display: inline-block;
+}
+
+.tensor-4d-inner-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.tensor-4d-inner-batch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.inner-batch-label {
+  background: rgba(250, 112, 154, 0.5);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.8em;
+  color: #fff;
+  margin-bottom: 6px;
+}

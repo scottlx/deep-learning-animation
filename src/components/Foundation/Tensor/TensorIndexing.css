@@ -1,0 +1,202 @@
+.tensor-indexing {
+  padding: 20px;
+  background: #1a1a2e;
+  border-radius: 12px;
+  color: #eee;
+}
+
+.tensor-indexing h3 {
+  color: #9b59b6;
+  margin-bottom: 10px;
+}
+
+.description {
+  color: #888;
+  margin-bottom: 20px;
+}
+
+.example-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.example-tabs button {
+  padding: 10px 18px;
+  background: #2d2d44;
+  border: 1px solid #9b59b6;
+  color: #9b59b6;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9em;
+}
+
+.example-tabs button:hover,
+.example-tabs button.active {
+  background: #9b59b6;
+  color: #1a1a2e;
+}
+
+.indexing-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.original-tensor h4,
+.result-tensor h4 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #00d9ff;
+}
+
+.tensor-grid {
+  background: #2d2d44;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.tensor-grid.compact {
+  padding: 10px;
+}
+
+.grid-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.row-label {
+  width: 40px;
+  font-family: monospace;
+  color: #ffd93d;
+  font-size: 0.85em;
+  text-align: right;
+  margin-right: 8px;
+}
+
+.grid-cell {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.grid-cell:hover {
+  transform: scale(1.1);
+  z-index: 10;
+}
+
+.grid-cell.selected {
+  background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+  box-shadow: 0 0 15px rgba(155, 89, 182, 0.6);
+}
+
+.grid-cell.result {
+  background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+  cursor: default;
+}
+
+.grid-cell.result:hover {
+  transform: none;
+}
+
+.cell-value {
+  font-weight: bold;
+  font-size: 1em;
+}
+
+.cell-index {
+  font-size: 0.6em;
+  color: rgba(255,255,255,0.6);
+  position: absolute;
+  bottom: 2px;
+}
+
+.arrow-indicator {
+  font-size: 2.5em;
+  color: #ffd93d;
+}
+
+.result-tensor .tensor-grid {
+  border: 2px solid #2ecc71;
+}
+
+.index-info {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.hover-info {
+  display: inline-block;
+  background: #2d2d44;
+  padding: 10px 20px;
+  border-radius: 8px;
+  color: #00d9ff;
+  font-family: monospace;
+}
+
+.description-box {
+  background: #2d2d44;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-left: 4px solid #9b59b6;
+}
+
+.description-box h4 {
+  color: #9b59b6;
+  margin-bottom: 10px;
+}
+
+.description-box p {
+  color: #ccc;
+  line-height: 1.6;
+}
+
+.indexing-rules {
+  background: #2d2d44;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.indexing-rules h4 {
+  color: #2ecc71;
+  margin-bottom: 15px;
+}
+
+.indexing-rules ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.indexing-rules li {
+  padding: 8px 12px;
+  background: #1a1a2e;
+  border-radius: 6px;
+  color: #ccc;
+}
+
+.indexing-rules code {
+  background: #9b59b6;
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  margin-right: 8px;
+}

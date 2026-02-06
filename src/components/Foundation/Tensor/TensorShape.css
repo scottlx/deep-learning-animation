@@ -1,0 +1,204 @@
+.tensor-shape {
+  padding: 20px;
+  background: #1a1a2e;
+  border-radius: 12px;
+  color: #eee;
+}
+
+.tensor-shape h3 {
+  color: #00ff88;
+  margin-bottom: 10px;
+}
+
+.description {
+  color: #888;
+  margin-bottom: 20px;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.controls button {
+  padding: 10px 20px;
+  background: #2d2d44;
+  border: 1px solid #00ff88;
+  color: #00ff88;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.controls button:hover:not(:disabled) {
+  background: #00ff88;
+  color: #1a1a2e;
+}
+
+.controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.current-step {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #00ff88;
+  font-weight: bold;
+}
+
+.shape-label {
+  text-align: center;
+  font-size: 1.2em;
+  margin-bottom: 20px;
+  color: #fff;
+  min-height: 30px;
+}
+
+.visualization {
+  background: #0f0f1a;
+  border-radius: 8px;
+  padding: 30px;
+  min-height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.tensor-row {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+}
+
+.tensor-cell {
+  width: 45px;
+  height: 45px;
+  background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #1a1a2e;
+  font-size: 0.9em;
+}
+
+.tensor-cell.compact {
+  width: 30px;
+  height: 30px;
+  font-size: 0.7em;
+}
+
+.tensor-2d {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tensor-2d.compact {
+  gap: 2px;
+}
+
+.tensor-row.compact {
+  gap: 2px;
+}
+
+.tensor-3d {
+  display: flex;
+  gap: 15px;
+  perspective: 800px;
+}
+
+.tensor-layer {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 10px;
+  padding: 15px;
+  transform: rotateY(calc(var(--index, 0) * 10deg));
+  transition: transform 0.5s ease;
+}
+
+.layer-label {
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.tensor-4d {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.batch-block {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.batch-label {
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #1a1a2e;
+}
+
+.channel-block {
+  background: rgba(255,255,255,0.2);
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+.channel-label {
+  font-size: 0.85em;
+  color: #333;
+  font-weight: 600;
+}
+
+.shape-info {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.info-item {
+  background: #2d2d44;
+  padding: 15px 25px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.info-label {
+  display: block;
+  color: #888;
+  font-size: 0.85em;
+  margin-bottom: 5px;
+}
+
+.info-value {
+  display: block;
+  color: #00ff88;
+  font-size: 1.2em;
+  font-weight: bold;
+  font-family: monospace;
+}
+
+@keyframes animateIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-in {
+  animation: animateIn 0.3s ease forwards;
+}

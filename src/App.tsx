@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react'
 import Network, { TrainingStats } from './components/Network/Network'
 import Controls from './components/Controls/Controls'
 import Tutorial from './components/Tutorial'
+import { TensorDisplay, TensorShape, TensorBroadcast, TensorIndexing, TensorOperations, MemoryLayout } from './components/Foundation/Tensor'
 import './styles/App.css'
 
 interface NetworkConfig {
@@ -10,7 +11,12 @@ interface NetworkConfig {
   outputNodes: number
 }
 
+type ViewMode = 'network' | 'tensor';
+
 function App() {
+  const [viewMode, setViewMode] = useState<ViewMode>('network')
+  const [tensorSubpage, setTensorSubpage] = useState(0)
+
   const [config, setConfig] = useState<NetworkConfig>({
     inputNodes: 3,
     hiddenLayers: [4, 4],
@@ -34,6 +40,15 @@ function App() {
     setStats(newStats)
   }, [])
 
+  const tensorComponents = [
+    { name: 'Multi-Dim Display', component: <TensorDisplay /> },
+    { name: 'Shape Transform', component: <TensorShape /> },
+    { name: 'Broadcasting', component: <TensorBroadcast /> },
+    { name: 'Indexing', component: <TensorIndexing /> },
+    { name: 'Operations', component: <TensorOperations /> },
+    { name: 'Memory Layout', component: <MemoryLayout /> }
+  ]
+
   return (
     <div className="app">
       <header className="header">
@@ -41,6 +56,20 @@ function App() {
           <div className="header-text">
             <h1>神经网络动画演示</h1>
             <p>Interactive Neural Network Visualization</p>
+          </div>
+          <div className="view-toggle">
+            <button 
+              className={viewMode === 'network' ? 'active' : ''}
+              onClick={() => setViewMode('network')}
+            >
+              Network
+            </button>
+            <button 
+              className={viewMode === 'tensor' ? 'active' : ''}
+              onClick={() => setViewMode('tensor')}
+            >
+              Tensor Module
+            </button>
           </div>
           <button 
             className="help-btn"
@@ -52,30 +81,52 @@ function App() {
         </div>
       </header>
       
+      {viewMode === 'tensor' && (
+        <div className="tensor-subnav">
+          {tensorComponents.map((item, idx) => (
+            <button
+              key={idx}
+              className={tensorSubpage === idx ? 'active' : ''}
+              onClick={() => setTensorSubpage(idx)}
+            >
+              {item.name}
+            </button>
+          ))}
+        </div>
+      )}
+      
       <main className="main">
-        <Network 
-          config={config}
-          isAnimating={isAnimating}
-          setIsAnimating={setIsAnimating}
-          learningRate={learningRate}
-          animationSpeed={animationSpeed}
-          trainingMode={trainingMode}
-          onStatsUpdate={handleStatsUpdate}
-        />
-        
-        <Controls
-          config={config}
-          setConfig={setConfig}
-          isAnimating={isAnimating}
-          setIsAnimating={setIsAnimating}
-          learningRate={learningRate}
-          setLearningRate={setLearningRate}
-          animationSpeed={animationSpeed}
-          setAnimationSpeed={setAnimationSpeed}
-          trainingMode={trainingMode}
-          setTrainingMode={setTrainingMode}
-          stats={stats}
-        />
+        {viewMode === 'network' ? (
+          <>
+            <Network 
+              config={config}
+              isAnimating={isAnimating}
+              setIsAnimating={setIsAnimating}
+              learningRate={learningRate}
+              animationSpeed={animationSpeed}
+              trainingMode={trainingMode}
+              onStatsUpdate={handleStatsUpdate}
+            />
+            
+            <Controls
+              config={config}
+              setConfig={setConfig}
+              isAnimating={isAnimating}
+              setIsAnimating={setIsAnimating}
+              learningRate={learningRate}
+              setLearningRate={setLearningRate}
+              animationSpeed={animationSpeed}
+              setAnimationSpeed={setAnimationSpeed}
+              trainingMode={trainingMode}
+              setTrainingMode={setTrainingMode}
+              stats={stats}
+            />
+          </>
+        ) : (
+          <div className="tensor-view">
+            {tensorComponents[tensorSubpage].component}
+          </div>
+        )}
       </main>
       
       <footer className="footer">

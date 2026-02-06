@@ -21,27 +21,43 @@
 - 项目结构: 组件化设计，便于扩展
 
 #### 当前阶段
-**Phase 5: 教学功能** - ✅ 已完成
+**Phase 2: Tensor可视化 (Module 01)** - ✅ 已完成
 
-#### Phase 5 完成内容
-1. ✅ **Tutorial 组件** - 交互式教程面板：
-   - 5个教学章节 (简介、前向传播、反向传播、权重与连接、训练)
-   - 导航点切换
-   - 展开/收起全部章节
-   - 实用提示 (💡)
-   - 流畅动画过渡
+#### Phase 2 完成内容
+1. ✅ **TensorDisplay** - 多维数组展示：
+   - 1D (Vector), 2D (Matrix), 3D (Cube), 4D (Batch) 可视化
+   - 自定义形状生成
+   - 响应式布局和动画效果
 
-2. ✅ **教学章节内容**：
-   - **简介**: 神经网络基本概念和组成
-   - **前向传播**: 信号流动和激活函数
-   - **反向传播**: 误差传播和权重调整
-   - **权重与连接**: 正负权重的含义
-   - **训练**: 学习率、Epoch、Loss、Accuracy 解释
+2. ✅ **TensorShape** - 形状变换动画：
+   - 24元素重塑演示 (1D → 2D → 3D → 4D)
+   - 播放/暂停/重置控制
+   - 实时形状信息显示
 
-3. ✅ **界面集成**：
-   - 右上角 Help 按钮 (? )
-   - 页脚快捷键提示
-   - 响应式设计
+3. ✅ **TensorBroadcast** - 广播机制可视化：
+   - Matrix + Vector, Matrix + Scalar, Row + Column 演示
+   - 高亮显示广播的维度
+   - 广播规则说明
+
+4. ✅ **TensorIndexing** - 张量索引演示：
+   - 切片、负索引、步长选择、花式索引
+   - 悬停查看元素位置
+   - 索引规则速查表
+
+5. ✅ **TensorOperations** - 张量运算演示：
+   - 逐元素加法/乘法
+   - 矩阵乘法、点积
+   - 转置、归约操作
+
+6. ✅ **MemoryLayout** - 内存布局可视化：
+   - 行主序(C) vs 列主序(Fortran)
+   - strides计算演示
+   - 线性索引公式展示
+
+7. ✅ **App集成**：
+   - 顶部视图切换 (Network / Tensor Module)
+   - Tensor子页面导航
+   - 统一样式和动画
 
 #### 快捷键总结
 | 按键 | 功能 |
@@ -54,3 +70,30 @@
 #### 遇到的问题
 - session-catchup.py 脚本路径问题 (已记录，暂不阻塞)
 - Connection.tsx 重复函数声明错误 (已修复)
+- TensorBroadcast.tsx JSX语法错误 (已修复)
+- NodeJS.Timeout 类型问题 (已修复)
+- **TensorOperations Replay Animation 按钮失效** (2026-02-06)
+  - **原因**: `setAnimate(true)` 在状态已为 true 时不触发重新渲染
+  - **修复尝试1**: 先设置 `false`，50ms 后再设置 `true`
+  - **修复尝试2** (2026-02-06): 完全重写动画逻辑，使用 `animationStep` 和 `highlightCells` 状态跟踪
+    - 逐元素高亮：operandA → operandB → result
+    - 结果元素渐变显示 (opacity: 0.3 → 1)
+    - 矩阵乘法特殊处理：显示完整的行×列计算过程
+    - 添加 CSS `pulse` 动画效果
+  - **修复尝试3** (2026-02-06): 使用 `useRef` + 嵌套 `setTimeout` 替代 `setInterval`
+    - 解决性能问题：避免大量状态更新导致的卡顿
+    - 正确流程：first → second → result → 下一位置
+    - 矩阵乘法：A[i,k] → B[k,j] → C[i,j] → 下一对 (i,j)
+    - 添加 dimmed 效果：未参与计算的 operand 变暗
+   - **修复尝试4** (2026-02-06): 重写矩阵乘法动画逻辑
+    - 问题：之前代码有多层嵌套导致循环失控
+    - 解决：清晰的三层循环结构 (i 行, j 列, k 内层)
+    - 流程：A[i,k] 高亮 → B[k,j] 高亮 → C[i,j] 高亮 → 下一对 (i,j)
+    - **修复尝试5** (2026-02-06): 为每种运算类型设计独立的动画流程
+     - Dot Product: A[0,0]×B[0,0] → A[0,1]×B[0,1] → A[0,2]×B[0,2] → Sum=32
+     - Transpose: A[row,col] → Aᵀ[col,row] 位置映射动画
+     - Reduction: 逐元素累加显示 1+2+3=6 → 4+5+6=15
+     - 添加 formula 显示当前计算的公式
+   - **修复尝试6** (2026-02-06): 修复 Reduction 结果高亮位置
+     - 问题: 结果矩阵坐标映射错误，只高亮 col: 0
+     - 修复: 改为 c: [{ row: 0, col: row }] 正确映射结果位置
