@@ -254,6 +254,7 @@ export default function MSELoss({ className = '' }: MSELossProps) {
       margin: '16px 0',
       color: '#f1f5f9',
       fontFamily: 'system-ui, monospace',
+      minHeight: 'calc(100vh - 220px)',
     }}>
       <h2 style={{
         fontSize: '1.5rem',
@@ -420,7 +421,7 @@ export default function MSELoss({ className = '' }: MSELossProps) {
       <canvas
         ref={canvasRef}
         width={700}
-        height={400}
+        height={450}
         style={{
           width: '100%',
           height: 'auto',

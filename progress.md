@@ -253,3 +253,16 @@
 
 #### 当前阶段
 **Phase 5: 损失函数可视化 (Module 04)** - ✅ 已完成
+
+#### 已知问题
+- ~~MSELoss 页面显示不全~~ (2026-02-06) - ✅ 已修复
+  - Canvas 和控制面板显示不完整
+  - 已增大容器最小高度至 calc(100vh - 220px)
+  - Canvas 高度从 400px 增加到 450px
+- ~~ReductionComparison (mean/sum) 页面显示不全~~ (2026-02-06) - ✅ 已修复
+  - Canvas 图表区域太小，显示不完整
+  - 优缺点说明区域也显示不完整
+  - Mean Reduction Strategy 图表也显示不全
+  - 已增大容器最小高度至 calc(100vh - 220px)
+  - Canvas 高度从 380px 增加到 420px
+  - 添加 `.main` 和 `.tensor-view` 的 overflow-y: auto 支持

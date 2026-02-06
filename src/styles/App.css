@@ -126,6 +126,7 @@
   grid-column: 1 / -1;
   max-width: 1200px;
   margin: 0 auto;
+  overflow-y: auto;
 }
 
 .main {
@@ -137,6 +138,7 @@
   max-width: 1600px;
   margin: 0 auto;
   width: 100%;
+  overflow-y: auto;
 }
 
 .footer {

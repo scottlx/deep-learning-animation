@@ -126,8 +126,8 @@ export default function ReductionComparison({ className = '' }: ReductionCompari
     });
 
     if (samples.length > 0) {
-      const resultX = padding + samples.length * cellWidth + 20;
-      const resultY = padding + cellHeight * 1.5;
+      const resultX = padding;
+      const resultY = height - 100;
 
       ctx.fillStyle = '#1e293b';
       ctx.strokeStyle = '#4ade80';
@@ -208,6 +208,7 @@ export default function ReductionComparison({ className = '' }: ReductionCompari
       margin: '16px 0',
       color: '#f1f5f9',
       fontFamily: 'system-ui, monospace',
+      minHeight: 'calc(100vh - 220px)',
     }}>
       <h2 style={{
         fontSize: '1.5rem',
@@ -342,7 +343,7 @@ export default function ReductionComparison({ className = '' }: ReductionCompari
       <canvas
         ref={canvasRef}
         width={800}
-        height={380}
+        height={420}
         style={{
           width: '100%',
           height: 'auto',
