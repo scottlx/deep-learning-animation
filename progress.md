@@ -158,25 +158,62 @@
     - Transpose: A[row,col] → Aᵀ[col,row] 位置映射动画
     - Reduction: 逐元素累加显示 1+2+3=6 → 4+5+6=15
     - 添加 formula 显示当前计算的公式
-   - **修复尝试6** (2026-02-06): 修复 Reduction 结果高亮位置
-    - 问题: 结果矩阵坐标映射错误，只高亮 col: 0
-    - 修复: 改为 c: [{ row: 0, col: row }] 正确映射结果位置
-- **Phase 3 Bug: Exploding Gradient 模拟点击无反应** (2026-02-06)
-  - **现象**: 点击 "Exploding Gradients" 按钮后，梯度可视化没有明显变化
-  - **原因分析**:
-    1. `generateGradients` 函数中 `exploding` 场景的梯度被 `Math.min(current, 10)` 硬限制
-    2. 可视化条形图高度计算 `Math.min((grad / 3) * maxHeight, maxHeight)` 将所有梯度归一化到 0-1 范围
-    3. 即使梯度增长到 10，由于归一化限制，所有条形都显示为满高度
-    4. 视觉上无法区分 "exploding" 和 "healthy" 状态
-  - **修复方案**:
-    1. 移除 `Math.min(current, 10)` 限制，让梯度自然增长
-    2. 使用 `Math.log(1 + grad)` 动态计算条形高度，展示指数增长效果
-    3. 动态最大值归一化替代固定值 3
-    4. 损失曲线添加 `Math.pow(i / 50, 2)` 模拟损失爆炸上升趋势
-  - **修复状态**: ✅ 已修复 (2026-02-06)
-  - **二次修复: Simulate 按钮无累积效果** (2026-02-06)
-    - **现象**: 点击 Simulate 后梯度值没有持续增长
-    - **原因**: `generateGradients` 每次从 `baseGradient` 重新计算，未累积
-    - **修复**: 使用 `useRef` (`currentGradientRef`) 保存当前梯度值
-    - 每次迭代基于上次值继续增长
-    - 切换场景/重置时正确重置 Ref
+  - **修复尝试6** (2026-02-06): 修复 Reduction 结果高亮位置
+     - 问题: 结果矩阵坐标映射错误，只高亮 col: 0
+     - 修复: 改为 c: [{ row: 0, col: row }] 正确映射结果位置
+  - **Phase 3 Bug: Exploding Gradient 模拟点击无反应** (2026-02-06)
+   - **现象**: 点击 "Exploding Gradients" 按钮后，梯度可视化没有明显变化
+   - **原因分析**:
+     1. `generateGradients` 函数中 `exploding` 场景的梯度被 `Math.min(current, 10)` 硬限制
+     2. 可视化条形图高度计算 `Math.min((grad / 3) * maxHeight, maxHeight)` 将所有梯度归一化到 0-1 范围
+     3. 即使梯度增长到 10，由于归一化限制，所有条形都显示为满高度
+     4. 视觉上无法区分 "exploding" 和 "healthy" 状态
+   - **修复方案**:
+     1. 移除 `Math.min(current, 10)` 限制，让梯度自然增长
+     2. 使用 `Math.log(1 + grad)` 动态计算条形高度，展示指数增长效果
+     3. 动态最大值归一化替代固定值 3
+     4. 损失曲线添加 `Math.pow(i / 50, 2)` 模拟损失爆炸上升趋势
+   - **修复状态**: ✅ 已修复 (2026-02-06)
+   - **二次修复: Simulate 按钮无累积效果** (2026-02-06)
+     - **现象**: 点击 Simulate 后梯度值没有持续增长
+     - **原因**: `generateGradients` 每次从 `baseGradient` 重新计算，未累积
+     - **修复**: 使用 `useRef` (`currentGradientRef`) 保存当前梯度值
+     - 每次迭代基于上次值继续增长
+     - 切换场景/重置时正确重置 Ref
+
+### Session 2: 2026-02-06 - Phase 4 完成
+**任务**: 完成网络层可视化 (Module 03) 剩余任务
+
+#### 完成的工作
+1. ✅ 创建 `WeightInitialization.tsx` - 权重初始化策略演示组件
+   - 支持 5 种初始化方法: Zeros, Random, Uniform, Xavier, He
+   - Canvas 绘制权重矩阵热力图
+   - 初始化方法对比表格
+   - Pros/Cons 分析
+
+2. ✅ 创建 `ParameterStats.tsx` - 参数统计展示组件
+   - 网络架构配置 (动态增删层)
+   - 总参数统计、内存占用
+   - 权重/偏差/梯度分布统计
+   - 各层参数占比条形图
+   - 参数分布直方图
+   - 模型规模参考表
+
+3. ✅ 整合 Layer Module 到独立视图
+   - 新增 Layer Module 主视图标签
+   - 子导航: Weight Init / Parameter Stats
+   - 完整页面展示，不挤压布局
+
+4. ✅ 更新 CSS 样式
+   - 权重初始化组件完整样式
+   - 参数统计组件完整样式
+   - 修复 Canvas 显示问题
+
+#### 当前阶段
+**Phase 4: 网络层可视化 (Module 03)** - ✅ 已完成
+
+#### 遇到的问题
+- WeightInitialization.tsx 重复声明变量 (LayerConfig, outputSize, selectedWeight) - 已移除未使用的代码
+- ParameterStats.tsx useEffect 未使用、percent 类型错误 - 已修复
+- memoryKB 类型错误 (string vs number) - 已修复
+- Canvas 画布背景为黑色不显示 - 已修复背景色

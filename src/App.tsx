@@ -4,6 +4,7 @@ import Controls from './components/Controls/Controls'
 import Tutorial from './components/Tutorial'
 import { TensorDisplay, TensorShape, TensorBroadcast, TensorIndexing, TensorOperations, MemoryLayout } from './components/Foundation/Tensor'
 import { ActivationCurves, GradientFlow, NumericalStability, InPlaceOperation } from './components/Foundation/Activation'
+import { WeightInitialization, ParameterStats } from './components/Foundation/Layer'
 import './styles/App.css'
 
 interface NetworkConfig {
@@ -12,12 +13,15 @@ interface NetworkConfig {
   outputNodes: number
 }
 
-type ViewMode = 'network' | 'tensor' | 'activation';
+type ViewMode = 'network' | 'tensor' | 'activation' | 'layer';
+
+type LayerSubpage = 'weightInit' | 'params';
 
 function App() {
   const [viewMode, setViewMode] = useState<ViewMode>('network')
   const [tensorSubpage, setTensorSubpage] = useState(0)
   const [activationSubpage, setActivationSubpage] = useState(0)
+  const [layerSubpage, setLayerSubpage] = useState<LayerSubpage>('weightInit')
 
   const [config, setConfig] = useState<NetworkConfig>({
     inputNodes: 3,
@@ -58,6 +62,17 @@ function App() {
     { name: 'In-Place Ops', component: <InPlaceOperation /> }
   ]
 
+  const renderLayerContent = () => {
+    switch (layerSubpage) {
+      case 'weightInit':
+        return <WeightInitialization />
+      case 'params':
+        return <ParameterStats />
+      default:
+        return <WeightInitialization />
+    }
+  }
+
   return (
     <div className="app">
       <header className="header">
@@ -67,26 +82,32 @@ function App() {
             <p>Interactive Neural Network Visualization</p>
           </div>
           <div className="view-toggle">
-            <button 
+            <button
               className={viewMode === 'network' ? 'active' : ''}
               onClick={() => setViewMode('network')}
             >
               Network
             </button>
-            <button 
+            <button
               className={viewMode === 'tensor' ? 'active' : ''}
               onClick={() => setViewMode('tensor')}
             >
               Tensor Module
             </button>
-            <button 
+            <button
               className={viewMode === 'activation' ? 'active' : ''}
               onClick={() => setViewMode('activation')}
             >
               Activation Module
             </button>
+            <button
+              className={viewMode === 'layer' ? 'active' : ''}
+              onClick={() => setViewMode('layer')}
+            >
+              Layer Module
+            </button>
           </div>
-          <button 
+          <button
             className="help-btn"
             onClick={() => setShowTutorial(true)}
             title="Open Tutorial"
@@ -95,7 +116,7 @@ function App() {
           </button>
         </div>
       </header>
-      
+
       {viewMode === 'tensor' && (
         <div className="tensor-subnav">
           {tensorComponents.map((item, idx) => (
@@ -109,7 +130,7 @@ function App() {
           ))}
         </div>
       )}
-      
+
       {viewMode === 'activation' && (
         <div className="tensor-subnav">
           {activationComponents.map((item, idx) => (
@@ -123,11 +144,28 @@ function App() {
           ))}
         </div>
       )}
-      
+
+      {viewMode === 'layer' && (
+        <div className="tensor-subnav">
+          <button
+            className={layerSubpage === 'weightInit' ? 'active' : ''}
+            onClick={() => setLayerSubpage('weightInit')}
+          >
+            Weight Init
+          </button>
+          <button
+            className={layerSubpage === 'params' ? 'active' : ''}
+            onClick={() => setLayerSubpage('params')}
+          >
+            Parameter Stats
+          </button>
+        </div>
+      )}
+
       <main className="main">
         {viewMode === 'network' ? (
           <>
-            <Network 
+            <Network
               config={config}
               isAnimating={isAnimating}
               setIsAnimating={setIsAnimating}
@@ -136,7 +174,6 @@ function App() {
               trainingMode={trainingMode}
               onStatsUpdate={handleStatsUpdate}
             />
-            
             <Controls
               config={config}
               setConfig={setConfig}
@@ -155,13 +192,17 @@ function App() {
           <div className="tensor-view">
             {activationComponents[activationSubpage].component}
           </div>
+        ) : viewMode === 'layer' ? (
+          <div className="tensor-view">
+            {renderLayerContent()}
+          </div>
         ) : (
           <div className="tensor-view">
             {tensorComponents[tensorSubpage].component}
           </div>
         )}
       </main>
-      
+
       <footer className="footer">
         <p>Press <kbd>Space</kbd> to Play/Pause | <kbd>R</kbd> to Reset | <kbd>S</kbd> for Step | Click <kbd>?</kbd> for Tutorial</p>
       </footer>
