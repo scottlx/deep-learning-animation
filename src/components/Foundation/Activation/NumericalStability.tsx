@@ -18,6 +18,7 @@ const NumericalStability: React.FC = () => {
   const [layerGradients, setLayerGradients] = useState<number[]>([]);
   const gradientCanvasRef = useRef<HTMLCanvasElement>(null);
   const lossCanvasRef = useRef<HTMLCanvasElement>(null);
+  const currentGradientRef = useRef<number>(2.0);
 
   const scenarioConfig: Record<StabilityType, ScenarioConfig> = {
     vanishing: {
@@ -47,7 +48,7 @@ const NumericalStability: React.FC = () => {
 
   const generateGradients = (depth: number): number[] => {
     const gradients: number[] = [];
-    let current = config.baseGradient;
+    let current = currentGradientRef.current;
 
     for (let i = 0; i < depth; i++) {
       if (stabilityType === 'vanishing') {
@@ -55,13 +56,15 @@ const NumericalStability: React.FC = () => {
         current += (Math.random() - 0.5) * 0.05;
       } else if (stabilityType === 'exploding') {
         current *= config.factor;
-        current = Math.min(current, 10);
+        current += Math.random() * 0.5;
       } else {
         current *= config.factor;
         current = Math.max(0.5, current + (Math.random() - 0.5) * 0.1);
       }
       gradients.push(Math.abs(current));
     }
+    
+    currentGradientRef.current = current;
     return gradients;
   };
 
@@ -81,9 +84,18 @@ const NumericalStability: React.FC = () => {
       const barWidth = (canvas.width - 40) / layerGradients.length;
       const maxHeight = canvas.height - 30;
 
+      const maxGrad = Math.max(3, ...layerGradients);
+
       layerGradients.forEach((grad, i) => {
         const x = 10 + i * barWidth + barWidth * 0.1;
-        const barH = Math.min((grad / 3) * maxHeight, maxHeight);
+        
+        let barH: number;
+        if (stabilityType === 'exploding') {
+          barH = Math.min((Math.log(1 + grad) / Math.log(1 + maxGrad)) * maxHeight, maxHeight);
+        } else {
+          barH = Math.min((grad / maxGrad) * maxHeight, maxHeight);
+        }
+        
         const y = canvas.height - 20 - barH;
 
         const gradient = ctx.createLinearGradient(x, y + barH, x, y);
@@ -131,8 +143,7 @@ const NumericalStability: React.FC = () => {
         if (stabilityType === 'vanishing') {
           y += (Math.random() - 0.4) * 3;
         } else if (stabilityType === 'exploding') {
-          y = padding + Math.random() * h;
-          y = Math.abs(Math.sin(i / 5)) * h * 0.8 + padding;
+          y = padding + Math.abs(Math.sin(i / 3)) * h * 0.3 + Math.pow(i / 50, 2) * h * 0.7;
         } else {
           y -= 2 + Math.random() * 0.5;
         }
@@ -177,6 +188,7 @@ const NumericalStability: React.FC = () => {
   const handleReset = () => {
     setIsPlaying(false);
     setIteration(0);
+    currentGradientRef.current = config.baseGradient;
   };
 
   return (
@@ -194,6 +206,7 @@ const NumericalStability: React.FC = () => {
             onClick={() => {
               setStabilityType(type);
               setIteration(0);
+              currentGradientRef.current = scenarioConfig[type].baseGradient;
             }}
           >
             {scenarioConfig[type].name}
@@ -213,21 +226,24 @@ const NumericalStability: React.FC = () => {
           <canvas ref={gradientCanvasRef} width={380} height={200} className="gradient-canvas" />
           
           <div className="layer-gradients">
-            {layerGradients.slice(0, 5).map((grad, i) => (
-              <div key={i} className="layer-gradient-bar">
-                <span className="layer-label">Layer {4 - i}</span>
-                <div className="bar-container">
-                  <div
-                    className="bar-fill"
-                    style={{
-                      width: `${Math.min((grad / 3) * 100, 100)}%`,
-                      background: config.color
-                    }}
-                  />
+            {(() => {
+              const maxGrad = Math.max(3, ...layerGradients);
+              return layerGradients.slice(0, 5).map((grad, i) => (
+                <div key={i} className="layer-gradient-bar">
+                  <span className="layer-label">Layer {4 - i}</span>
+                  <div className="bar-container">
+                    <div
+                      className="bar-fill"
+                      style={{
+                        width: `${Math.min(100, stabilityType === 'exploding' ? (Math.log(1 + grad) / Math.log(1 + maxGrad)) * 100 : (grad / maxGrad) * 100)}%`,
+                        background: config.color
+                      }}
+                    />
+                  </div>
+                  <span className="bar-value">{grad.toFixed(3)}</span>
                 </div>
-                <span className="bar-value">{grad.toFixed(3)}</span>
-              </div>
-            ))}
+              ));
+            })()}
           </div>
         </div>
 

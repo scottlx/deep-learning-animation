@@ -153,11 +153,30 @@
     - 问题：之前代码有多层嵌套导致循环失控
     - 解决：清晰的三层循环结构 (i 行, j 列, k 内层)
     - 流程：A[i,k] 高亮 → B[k,j] 高亮 → C[i,j] 高亮 → 下一对 (i,j)
-    - **修复尝试5** (2026-02-06): 为每种运算类型设计独立的动画流程
-     - Dot Product: A[0,0]×B[0,0] → A[0,1]×B[0,1] → A[0,2]×B[0,2] → Sum=32
-     - Transpose: A[row,col] → Aᵀ[col,row] 位置映射动画
-     - Reduction: 逐元素累加显示 1+2+3=6 → 4+5+6=15
-     - 添加 formula 显示当前计算的公式
+   - **修复尝试5** (2026-02-06): 为每种运算类型设计独立的动画流程
+    - Dot Product: A[0,0]×B[0,0] → A[0,1]×B[0,1] → A[0,2]×B[0,2] → Sum=32
+    - Transpose: A[row,col] → Aᵀ[col,row] 位置映射动画
+    - Reduction: 逐元素累加显示 1+2+3=6 → 4+5+6=15
+    - 添加 formula 显示当前计算的公式
    - **修复尝试6** (2026-02-06): 修复 Reduction 结果高亮位置
-     - 问题: 结果矩阵坐标映射错误，只高亮 col: 0
-     - 修复: 改为 c: [{ row: 0, col: row }] 正确映射结果位置
+    - 问题: 结果矩阵坐标映射错误，只高亮 col: 0
+    - 修复: 改为 c: [{ row: 0, col: row }] 正确映射结果位置
+- **Phase 3 Bug: Exploding Gradient 模拟点击无反应** (2026-02-06)
+  - **现象**: 点击 "Exploding Gradients" 按钮后，梯度可视化没有明显变化
+  - **原因分析**:
+    1. `generateGradients` 函数中 `exploding` 场景的梯度被 `Math.min(current, 10)` 硬限制
+    2. 可视化条形图高度计算 `Math.min((grad / 3) * maxHeight, maxHeight)` 将所有梯度归一化到 0-1 范围
+    3. 即使梯度增长到 10，由于归一化限制，所有条形都显示为满高度
+    4. 视觉上无法区分 "exploding" 和 "healthy" 状态
+  - **修复方案**:
+    1. 移除 `Math.min(current, 10)` 限制，让梯度自然增长
+    2. 使用 `Math.log(1 + grad)` 动态计算条形高度，展示指数增长效果
+    3. 动态最大值归一化替代固定值 3
+    4. 损失曲线添加 `Math.pow(i / 50, 2)` 模拟损失爆炸上升趋势
+  - **修复状态**: ✅ 已修复 (2026-02-06)
+  - **二次修复: Simulate 按钮无累积效果** (2026-02-06)
+    - **现象**: 点击 Simulate 后梯度值没有持续增长
+    - **原因**: `generateGradients` 每次从 `baseGradient` 重新计算，未累积
+    - **修复**: 使用 `useRef` (`currentGradientRef`) 保存当前梯度值
+    - 每次迭代基于上次值继续增长
+    - 切换场景/重置时正确重置 Ref
