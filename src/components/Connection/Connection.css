@@ -1,0 +1,7 @@
+.connection {
+  pointer-events: none;
+}
+
+.connection:hover {
+  stroke-width: 3px;
+}
