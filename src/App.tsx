@@ -3,6 +3,7 @@ import Network, { TrainingStats } from './components/Network/Network'
 import Controls from './components/Controls/Controls'
 import Tutorial from './components/Tutorial'
 import { TensorDisplay, TensorShape, TensorBroadcast, TensorIndexing, TensorOperations, MemoryLayout } from './components/Foundation/Tensor'
+import { ActivationCurves, GradientFlow, NumericalStability, InPlaceOperation } from './components/Foundation/Activation'
 import './styles/App.css'
 
 interface NetworkConfig {
@@ -11,11 +12,12 @@ interface NetworkConfig {
   outputNodes: number
 }
 
-type ViewMode = 'network' | 'tensor';
+type ViewMode = 'network' | 'tensor' | 'activation';
 
 function App() {
   const [viewMode, setViewMode] = useState<ViewMode>('network')
   const [tensorSubpage, setTensorSubpage] = useState(0)
+  const [activationSubpage, setActivationSubpage] = useState(0)
 
   const [config, setConfig] = useState<NetworkConfig>({
     inputNodes: 3,
@@ -49,6 +51,13 @@ function App() {
     { name: 'Memory Layout', component: <MemoryLayout /> }
   ]
 
+  const activationComponents = [
+    { name: 'Function Curves', component: <ActivationCurves /> },
+    { name: 'Gradient Flow', component: <GradientFlow /> },
+    { name: 'Numerical Stability', component: <NumericalStability /> },
+    { name: 'In-Place Ops', component: <InPlaceOperation /> }
+  ]
+
   return (
     <div className="app">
       <header className="header">
@@ -70,6 +79,12 @@ function App() {
             >
               Tensor Module
             </button>
+            <button 
+              className={viewMode === 'activation' ? 'active' : ''}
+              onClick={() => setViewMode('activation')}
+            >
+              Activation Module
+            </button>
           </div>
           <button 
             className="help-btn"
@@ -88,6 +103,20 @@ function App() {
               key={idx}
               className={tensorSubpage === idx ? 'active' : ''}
               onClick={() => setTensorSubpage(idx)}
+            >
+              {item.name}
+            </button>
+          ))}
+        </div>
+      )}
+      
+      {viewMode === 'activation' && (
+        <div className="tensor-subnav">
+          {activationComponents.map((item, idx) => (
+            <button
+              key={idx}
+              className={activationSubpage === idx ? 'active' : ''}
+              onClick={() => setActivationSubpage(idx)}
             >
               {item.name}
             </button>
@@ -122,6 +151,10 @@ function App() {
               stats={stats}
             />
           </>
+        ) : viewMode === 'activation' ? (
+          <div className="tensor-view">
+            {activationComponents[activationSubpage].component}
+          </div>
         ) : (
           <div className="tensor-view">
             {tensorComponents[tensorSubpage].component}

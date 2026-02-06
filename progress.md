@@ -21,13 +21,77 @@
 - 项目结构: 组件化设计，便于扩展
 
 #### 当前阶段
-**Phase 2: Tensor可视化 (Module 01)** - ✅ 已完成
+**Phase 3: 激活函数可视化 (Module 02)** - ✅ 已完成
 
 #### Phase 2 完成内容
 1. ✅ **TensorDisplay** - 多维数组展示：
    - 1D (Vector), 2D (Matrix), 3D (Cube), 4D (Batch) 可视化
    - 自定义形状生成
    - 响应式布局和动画效果
+
+2. ✅ **TensorShape** - 形状变换动画：
+   - 24元素重塑演示 (1D → 2D → 3D → 4D)
+   - 播放/暂停/重置控制
+   - 实时形状信息显示
+
+3. ✅ **TensorBroadcast** - 广播机制可视化：
+   - Matrix + Vector, Matrix + Scalar, Row + Column 演示
+   - 高亮显示广播的维度
+   - 广播规则说明
+
+4. ✅ **TensorIndexing** - 张量索引演示：
+   - 切片、负索引、步长选择、花式索引
+   - 悬停查看元素位置
+   - 索引规则速查表
+
+5. ✅ **TensorOperations** - 张量运算演示：
+   - 逐元素加法/乘法
+   - 矩阵乘法、点积
+   - 转置、归约操作
+
+6. ✅ **MemoryLayout** - 内存布局可视化：
+   - 行主序(C) vs 列主序(Fortran)
+   - strides计算演示
+   - 线性索引公式展示
+
+#### Phase 3 完成内容
+1. ✅ **ActivationCurves** - 激活函数曲线动画：
+   - ReLU/Sigmoid/Tanh 函数曲线
+   - 播放/暂停动画演示
+   - 公式和导数显示
+   - 交互式滑块控制
+
+2. ✅ **GradientFlow** - 梯度流动画：
+   - 4层神经网络架构可视化
+   - 前向传播动画
+   - 反向传播动画
+   - 权重更新动画
+   - 梯度值实时显示
+
+3. ✅ **NumericalStability** - 数值稳定性演示：
+   - 梯度消失场景
+   - 梯度爆炸场景
+   - 健康梯度场景
+   - 层间梯度分布条形图
+   - 训练损失曲线
+   - 解决方案说明
+
+4. ✅ **InPlaceOperation** - 原位操作演示：
+   - add_/mul_ 操作可视化
+   - 内存共享冲突演示
+   - 安全 vs 危险操作对比
+   - 最佳实践指导
+
+#### 新增导航功能
+- 添加 "Activation Module" 视图切换
+- Tensor/Activation 模块独立子导航
+- 统一的可视化框架
+
+#### 技术实现
+- Canvas 2D 绑制函数曲线和梯度图
+- React 状态管理动画流程
+- 实时内存地址可视化
+- 交互式动画控制 (播放/暂停/重置)
 
 2. ✅ **TensorShape** - 形状变换动画：
    - 24元素重塑演示 (1D → 2D → 3D → 4D)
