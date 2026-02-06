@@ -5,6 +5,7 @@ import Tutorial from './components/Tutorial'
 import { TensorDisplay, TensorShape, TensorBroadcast, TensorIndexing, TensorOperations, MemoryLayout } from './components/Foundation/Tensor'
 import { ActivationCurves, GradientFlow, NumericalStability, InPlaceOperation } from './components/Foundation/Activation'
 import { WeightInitialization, ParameterStats } from './components/Foundation/Layer'
+import { CrossEntropyLoss, MSELoss, ReductionComparison, LogSumExp } from './components/Foundation/Loss'
 import './styles/App.css'
 
 interface NetworkConfig {
@@ -13,7 +14,7 @@ interface NetworkConfig {
   outputNodes: number
 }
 
-type ViewMode = 'network' | 'tensor' | 'activation' | 'layer';
+type ViewMode = 'network' | 'tensor' | 'activation' | 'layer' | 'loss';
 
 type LayerSubpage = 'weightInit' | 'params';
 
@@ -22,6 +23,7 @@ function App() {
   const [tensorSubpage, setTensorSubpage] = useState(0)
   const [activationSubpage, setActivationSubpage] = useState(0)
   const [layerSubpage, setLayerSubpage] = useState<LayerSubpage>('weightInit')
+  const [lossSubpage, setLossSubpage] = useState(0)
 
   const [config, setConfig] = useState<NetworkConfig>({
     inputNodes: 3,
@@ -60,6 +62,13 @@ function App() {
     { name: 'Gradient Flow', component: <GradientFlow /> },
     { name: 'Numerical Stability', component: <NumericalStability /> },
     { name: 'In-Place Ops', component: <InPlaceOperation /> }
+  ]
+
+  const lossComponents = [
+    { name: 'Cross-Entropy', component: <CrossEntropyLoss /> },
+    { name: 'MSE Loss', component: <MSELoss /> },
+    { name: 'Reduction', component: <ReductionComparison /> },
+    { name: 'Log-Sum-Exp', component: <LogSumExp /> }
   ]
 
   const renderLayerContent = () => {
@@ -105,6 +114,12 @@ function App() {
               onClick={() => setViewMode('layer')}
             >
               Layer Module
+            </button>
+            <button
+              className={viewMode === 'loss' ? 'active' : ''}
+              onClick={() => setViewMode('loss')}
+            >
+              Loss Module
             </button>
           </div>
           <button
@@ -162,6 +177,20 @@ function App() {
         </div>
       )}
 
+      {viewMode === 'loss' && (
+        <div className="tensor-subnav">
+          {lossComponents.map((item, idx) => (
+            <button
+              key={idx}
+              className={lossSubpage === idx ? 'active' : ''}
+              onClick={() => setLossSubpage(idx)}
+            >
+              {item.name}
+            </button>
+          ))}
+        </div>
+      )}
+
       <main className="main">
         {viewMode === 'network' ? (
           <>
@@ -195,6 +224,10 @@ function App() {
         ) : viewMode === 'layer' ? (
           <div className="tensor-view">
             {renderLayerContent()}
+          </div>
+        ) : viewMode === 'loss' ? (
+          <div className="tensor-view">
+            {lossComponents[lossSubpage].component}
           </div>
         ) : (
           <div className="tensor-view">

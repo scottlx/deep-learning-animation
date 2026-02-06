@@ -217,3 +217,39 @@
 - ParameterStats.tsx useEffect 未使用、percent 类型错误 - 已修复
 - memoryKB 类型错误 (string vs number) - 已修复
 - Canvas 画布背景为黑色不显示 - 已修复背景色
+
+### Session 3: 2026-02-06 - Phase 5 完成
+**任务**: 完成损失函数可视化 (Module 04)
+
+#### 完成的工作
+1. ✅ 创建 `CrossEntropyLoss.tsx` - CrossEntropyLoss 曲线可视化组件
+   - 支持 Binary Classification 和 Multi-class Classification 场景
+   - Canvas 绑制损失曲线
+   - Logits 和 Softmax 概率实时计算
+   - 动画展示预测概率到损失值的变化过程
+
+2. ✅ 创建 `MSELoss.tsx` - MSELoss 动画组件
+   - 数据点散点图与预测线可视化
+   - 残差（误差）垂直线动画
+   - 动态 MSE 计算与显示
+   - 最佳拟合线自动计算
+
+3. ✅ 创建 `ReductionComparison.tsx` - 归约策略对比组件
+   - Mean vs Sum 归约方式对比
+   - 批处理样本损失聚合可视化
+   - 动画展示损失归约过程
+   - 两种策略优缺点说明
+
+4. ✅ 创建 `LogSumExp.tsx` - Log-Sum-Exp 数值稳定性演示
+   - 大数值溢出问题演示
+   - 稳定 vs 不稳定计算对比
+   - 动画展示 LSE 计算步骤
+   - 数值误差实时计算
+
+5. ✅ 整合 Loss Module 到主应用
+   - 新增 Loss Module 主视图标签
+   - 子导航: Cross-Entropy / MSE / Reduction / Log-Sum-Exp
+   - 完整页面展示，不挤压布局
+
+#### 当前阶段
+**Phase 5: 损失函数可视化 (Module 04)** - ✅ 已完成

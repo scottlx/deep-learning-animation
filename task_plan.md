@@ -40,10 +40,10 @@
 - [x] 参数统计展示
 
 ### Phase 5: 损失函数可视化 (Module 04)
-- [ ] CrossEntropyLoss曲线
-- [ ] MSELoss动画
-- [ ] 归约策略对比 (mean/sum)
-- [ ] Log-Sum-Exp技巧演示
+- [x] CrossEntropyLoss曲线
+- [x] MSELoss动画
+- [x] 归约策略对比 (mean/sum)
+- [x] Log-Sum-Exp技巧演示
 
 ### Phase 6: 数据加载可视化 (Module 05)
 - [ ] DataLoader批处理过程
@@ -126,6 +126,32 @@
 - [ ] 残差连接和层归一化
 - [ ] Feed-Forward网络
 - [ ] 完整Transformer数据流
+
+---
+
+## Internationalization (国际化支持)
+
+### Phase I18n: 中英文国际化支持
+- [ ] 国际化架构搭建
+  - [ ] 配置 react-i18next 或类似国际化库
+  - [ ] 创建国际化配置文件结构
+  - [ ] 设置语言切换功能 (English/中文)
+- [ ] 界面文本国际化
+  - [ ] 所有UI组件文本提取为翻译键
+  - [ ] 创建英文翻译文件 (en.json)
+  - [ ] 创建中文翻译文件 (zh.json)
+- [ ] 数学公式和术语国际化
+  - [ ] 神经网络专业术语对照表
+  - [ ] 数学公式描述文本
+  - [ ] 算法步骤说明
+- [ ] 动态内容国际化
+  - [ ] 动画标签和提示信息
+  - [ ] 交互式教程文本
+  - [ ] 错误信息和验证提示
+- [ ] 语言偏好持久化
+  - [ ] 保存用户语言选择
+  - [ ] 根据浏览器语言自动设置
+  - [ ] 提供语言切换UI组件
 
 ---
 
@@ -224,6 +250,7 @@
 | Phase 20 | Optimization - 加速 (Module 17) | Phase 20 |
 | Phase 21 | Optimization - 记忆化 (Module 18) | Phase 21 |
 | Phase 22 | Optimization - 基准测试 (Module 19) | Phase 22 |
+| Phase I18n | Internationalization - 国际化支持 | Phase I18n |
 | Phase 23 | 统一交互框架 - 跨模块功能 | Phase 23 |
 | Phase 24 | 高级可视化增强 | Phase 24 |
 
